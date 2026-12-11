@@ -7,6 +7,7 @@
       body {font-family: Calibri, Arial, sans-serif;}
       img  {max-width: 100%; height: auto;}
     </style>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
   </head>
 
   <body>
@@ -100,6 +101,35 @@
     <p>Vertical landing has rapidly become an almost routine operation, with SpaceX recording 576 booster landings by February 2026, up from 271 booster landings up to February 2024 (<a href="#robinson-smith-2024">Robinson-Smith, 2024</a>; <a href="#robinson-smith-2026">Robinson-Smith, 2026</a>). This achievement is difficult to achieve as the rocket must achieve zero velocity at zero altitude, often without room for error due to lack of propellant (<a href="#blackmore-2017">Blackmore, 2017</a>). This paper aims to break down the different systems enabling the Falcon 9 first stage to overcome these problems and land safely. It will outline the landing sequence, propulsion and aerodynamic control within the rocket, while also considering potential limitations.</p>
     </div>
   
+    <div id="chart_div" style="width: 600px; height: 400px;"></div>
+
+    <script>
+        google.charts.load('current', { 'packages': ['corechart'] });
+        google.charts.setOnLoadCallback(drawChart);
+
+        function drawChart() {
+            var data = new google.visualization.DataTable();
+            data.addColumn('string', 'Date');
+            data.addColumn('number', 'Booster landings');
+
+            data.addRows([
+                ['February 2024', 271],
+                ['February 2026', 576]
+            ]);
+
+            var options = {
+                title: 'SpaceX booster landings (Robinson-Smith, 2024; Robinson-Smith, 2026)',
+                hAxis: { title: 'Booster landings' },
+                vAxis: { title: 'Date' },
+                bars: 'vertical',
+                legend: 'none'
+            };
+
+            var chart = new google.visualization.BarChart(document.getElementById('chart_div'));
+            chart.draw(data, options);
+        }
+    </script>
+
     <div id="Analysis_InText">
     <h3 id="landing-sequence">2. Falcon 9 landing sequence</h3>
     <p>We will begin with the sequence of events displayed in Table 1 which was based on the following sources: (<a href="#blackmore-2017">Blackmore, 2017</a>), (<a href="#oconnell-nd">O'Connell, n.d.</a>) and (<a href="#sforzo-braun-2017">Sforzo and Braun, 2017</a>). After stage separation, nitrogen thrusters flip the booster (<a href="#oconnell-nd">O'Connell, n.d.</a>). On a return mission, a boost back burn is then initiated to send it towards the landing site. This provides the first opportunity to reduce trajectory variations (ensure the rocket is on target). These are known as dispersions (<a href="#blackmore-2017">Blackmore, 2017</a>). During re-entry, atmospheric disturbances and wind widen these dispersions, resulting in the need for grid fins to steer and stabilise the rocket. The landing burn is then initiated to make final corrections to the rocket’s path and ensure the rocket is on target. It is the last opportunity to correct a rockets course before it lands (<a href="#blackmore-2017">Blackmore, 2017</a>). Hence, each phase prepares the booster for a final manoeuvre that leaves very little room for error.</p>
